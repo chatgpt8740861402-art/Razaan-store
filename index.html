@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>RAZAAN E-MART 💝 – Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;}
+
+body{
+  background:#f3f4f6;
+  min-height:100vh;
+  padding:18px;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  opacity:0;
+  transform:translateY(20px);
+  transition:opacity .4s ease, transform .4s ease;
+}
+body.show{opacity:1;transform:translateY(0);}
+
+.store-container{width:100%;max-width:1100px;}
+
+/* HEADER */
+.header-box{
+  background:white;
+  border-radius:18px;
+  padding:14px 18px;
+  margin-bottom:14px;
+  border:1px solid #e2e8f0;
+  box-shadow:0 6px 14px rgba(0,0,0,0.08);
+  text-align:center;
+}
+.header-title{
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:#22c55e;
+}
+
+/* SEARCH */
+.search-box{
+  display:flex;
+  align-items:center;
+  background:white;
+  border-radius:18px;
+  border:1px solid #d0d7e1;
+  padding:8px 14px;
+  margin-bottom:10px;
+  box-shadow:0 3px 12px rgba(0,0,0,0.06);
+}
+.search-box input{flex:1;border:none;outline:none;font-size:15px;}
+.search-icon{font-size:20px;margin-right:6px;color:#22c55e;}
+
+/* MAIL BOX */
+.mail-box{
+  background:#ffffff;
+  border-radius:18px;
+  border:1px solid #e2e8f0;
+  box-shadow:0 4px 14px rgba(15,23,42,0.08);
+  margin-bottom:14px;
+  overflow:hidden;
+}
+
+/* clickable header */
+.mail-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:10px 14px;
+  cursor:pointer;
+}
+.mail-title-left{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.mail-title-left span.icon{font-size:18px;}
+.mail-title-text{
+  font-size:16px;
+  font-weight:800;
+  color:#111827;
+}
+.mail-header-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:#6b7280;
+}
+.mail-count-badge{
+  background:#e5f9ed;
+  color:#16a34a;
+  border-radius:999px;
+  padding:2px 8px;
+  font-size:11px;
+  font-weight:700;
+}
+.mail-toggle-icon{
+  font-size:16px;
+  transition:transform .25s;
+}
+.mail-box.open .mail-toggle-icon{
+  transform:rotate(90deg);
+}
+
+/* body (list) */
+.mail-body{
+  padding:0 14px 10px;
+  display:none; /* default hidden */
+}
+.mail-box.open .mail-body{
+  display:block;
+}
+
+.mail-list{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:6px;
+}
+.mail-item{
+  padding:8px 10px;
+  border-radius:12px;
+  background:#f9fafb;
+  border:1px solid #e5e7eb;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.mail-line{
+  font-size:12px;
+  color:#4b5563;
+}
+.mail-line strong{color:#111827;}
+.mail-status{
+  margin-top:4px;
+  font-size:12px;
+  font-weight:700;
+}
+.mail-status-processing{color:#ea580c;}   /* orange */
+.mail-status-approved{color:#16a34a;}     /* green */
+.mail-status-rejected{color:#ef4444;}     /* red */
+.mail-empty{
+  font-size:12px;
+  color:#9ca3af;
+  margin-top:4px;
+}
+
+/* small delete button */
+.mail-actions{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+}
+.delete-btn{
+  background:#ef4444;
+  color:#fff;
+  border:none;
+  padding:6px 10px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
+  font-size:12px;
+}
+.delete-btn:hover{background:#dc2626}
+
+/* GRID */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  margin-top:10px;
+}
+
+.product-card{
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid #e2e8f0;
+  box-shadow:0 3px 12px rgba(0,0,0,0.06);
+  display:flex;
+  flex-direction:column;
+  transition:.25s;
+}
+.product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+
+.product-image-wrapper{width:100%;padding-top:62%;position:relative;background:#e7ecef;}
+.product-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+
+.product-content{padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
+.product-name{font-size:17px;font-weight:800;color:#111827;}
+.product-price{font-size:18px;font-weight:900;color:#16a34a;}
+
+.product-footer{margin-top:auto;display:flex;gap:8px;}
+
+.btn{
+  flex:1;
+  border:none;
+  border-radius:999px;
+  padding:9px 14px;
+  font-size:13px;
+  font-weight:800;
+  text-transform:uppercase;
+  cursor:pointer;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:.3s;
+}
+.view-btn{background:#2563eb;}
+.buy-btn{background:linear-gradient(135deg,#16a34a,#22c55e);}
+
+/* loader inside btn */
+.btn.loading{
+  pointer-events:none;
+  opacity:.65;
+}
+.btn.loading::after{
+  content:"";
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  border:3px solid #fff;
+  border-top-color:transparent;
+  margin-left:8px;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+#loadingMsg,#emptyMsg{font-size:14px;text-align:center;margin-top:14px;color:#475569;}
+</style>
+</head>
+
+<body>
+<div class="store-container">
+
+  <!-- HEADER -->
+  <div class="header-box">
+    <div class="header-title">RAZAAN E-MART 💝</div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-box">
+    <span class="search-icon">🔎</span>
+    <input type="text" id="searchInput" placeholder="Search product...">
+  </div>
+
+  <!-- MAIL BOX (COLLAPSIBLE) -->
+  <div id="mailBox" class="mail-box">
+    <div id="mailHeader" class="mail-header">
+      <div class="mail-title-left">
+        <span class="icon">📧</span>
+        <span class="mail-title-text">Mail Box</span>
+      </div>
+      <div class="mail-header-right">
+        <span id="mailSummaryText">Tap to view your requests</span>
+        <span id="mailCount" class="mail-count-badge" style="display:none;">0</span>
+        <span class="mail-toggle-icon">▶</span>
+      </div>
+    </div>
+
+    <div class="mail-body">
+      <div id="mailList" class="mail-list">
+        <div class="mail-empty">No requests yet.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <div id="productGrid" class="product-grid"></div>
+
+  <div id="loadingMsg">Loading products…</div>
+  <div id="emptyMsg" style="display:none;">No products found.</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+  setTimeout(()=>document.body.classList.add("show"),80);
+});
+
+const firebaseConfig={
+  apiKey:"AIzaSyC1yO-a5KWURQebXiA2l7AzW3q9OJWtNGc",
+  authDomain:"dddd-25fc8.firebaseapp.com",
+  databaseURL:"https://dddd-25fc8-default-rtdb.firebaseio.com",
+  projectId:"dddd-25fc8",
+  storageBucket:"dddd-25fc8.firebasestorage.app",
+  messagingSenderId:"37583191429",
+  appId:"1:37583191429:web:9d47bc853b7e505866d8ec"
+};
+firebase.initializeApp(firebaseConfig);
+const db=firebase.database();
+
+/* PRODUCTS */
+const productGrid=document.getElementById("productGrid");
+const searchInput=document.getElementById("searchInput");
+const loadingMsg=document.getElementById("loadingMsg");
+const emptyMsg=document.getElementById("emptyMsg");
+
+let productsCache={};
+
+function smoothNav(url){
+  document.body.classList.remove("show");
+  setTimeout(()=>{location.href=url;},350);
+}
+
+/* PRODUCTS RENDER */
+function renderProducts(list){
+  productGrid.innerHTML="";
+  const entries=Object.entries(list);
+  loadingMsg.style.display="none";
+  emptyMsg.style.display = entries.length===0 ? "block" : "none";
+
+  entries.forEach(([key,p])=>{
+    const card=document.createElement("div");
+    card.className="product-card";
+    card.innerHTML=`
+      <div class="product-image-wrapper">
+        <img src="${p.image||'https://via.placeholder.com/300'}" class="product-image">
+      </div>
+      <div class="product-content">
+        <div class="product-name">${p.name||'Product'}</div>
+        <div class="product-price">₹${p.price||'0'} 💰</div>
+        <div class="product-footer">
+          <button class="btn view-btn" data-key="${key}">View</button>
+          <button class="btn buy-btn" data-key="${key}">Buy</button>
+        </div>
+      </div>`;
+    productGrid.appendChild(card);
+  });
+
+  attachProductEvents(list);
+}
+
+function attachProductEvents(list){
+  document.querySelectorAll(".view-btn").forEach(btn=>{
+    btn.onclick=()=>{
+      btn.classList.add("loading");
+      document.body.classList.remove("show");
+      setTimeout(()=>smoothNav(`product-details.html?id=${btn.dataset.key}`),1000);
+    };
+  });
+
+  document.querySelectorAll(".buy-btn").forEach(btn=>{
+    btn.onclick=()=>{
+      btn.classList.add("loading");
+      setTimeout(()=>{
+        const p=list[btn.dataset.key];
+        if(p && p.paymentLink){
+          location.href=p.paymentLink;
+        }else{
+          btn.classList.remove("loading");
+          alert("Payment link not available.");
+        }
+      },1000);
+    };
+  });
+}
+
+searchInput.oninput=()=>{
+  const t=searchInput.value.toLowerCase();
+  const filtered=Object.fromEntries(
+    Object.entries(productsCache).filter(([k,p])=>(p.name||"").toLowerCase().includes(t))
+  );
+  renderProducts(filtered);
+};
+
+db.ref("products").on("value",snap=>{
+  productsCache=snap.val()||{};
+  renderProducts(productsCache);
+});
+
+/* MAIL BOX – paymentRequests */
+const mailBox = document.getElementById("mailBox");
+const mailHeader = document.getElementById("mailHeader");
+const mailList = document.getElementById("mailList");
+const mailCount = document.getElementById("mailCount");
+const mailSummaryText = document.getElementById("mailSummaryText");
+
+let mailOpen = false;
+
+// toggle on click
+mailHeader.addEventListener("click", ()=>{
+  mailOpen = !mailOpen;
+  if(mailOpen){
+    mailBox.classList.add("open");
+  }else{
+    mailBox.classList.remove("open");
+  }
+});
+
+const requestsRef = db.ref("paymentRequests");
+
+requestsRef.on("value", snap => {
+  const data = snap.val() || {};
+  const entries = Object.entries(data).sort((a,b)=> (b[1].createdAt||0)-(a[1].createdAt||0));
+
+  const total = entries.length;
+  if(total === 0){
+    mailList.innerHTML = '<div class="mail-empty">No requests yet.</div>';
+    mailCount.style.display = "none";
+    mailSummaryText.textContent = "Tap to view your requests";
+    return;
+  }
+
+  mailCount.style.display = "inline-block";
+  mailCount.textContent = total;
+
+  // check how many still processing
+  const processingCount = entries.filter(([k,req]) => (req.status||"processing")==="processing").length;
+  if(processingCount>0){
+    mailSummaryText.textContent = processingCount + " request(s) in processing";
+  }else{
+    mailSummaryText.textContent = "All requests updated";
+  }
+
+  // build list with delete buttons
+  mailList.innerHTML = entries.map(([key,req])=>{
+    const status = req.status || "processing";
+    let statusText = "";
+    if(status === "approved") statusText = "Successful";
+    else if(status === "rejected") statusText = "Rejected";
+    else statusText = "Processing";
+
+    return `
+      <div class="mail-item">
+        <div>
+          <div class="mail-line">UTR: <strong>${req.utr || '-'}</strong></div>
+          <div class="mail-line">Amount: <strong>₹${req.amount || 0}</strong></div>
+          <div class="mail-status mail-status-${status}">
+            Status: ${statusText}
+          </div>
+        </div>
+        <div class="mail-actions">
+          <button class="delete-btn" onclick="deleteRequest('${key}')">Delete</button>
+          <div style="font-size:11px;color:#9ca3af;">${req.createdAt ? new Date(req.createdAt).toLocaleString() : ''}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+});
+
+// Delete request function (asks confirmation then removes)
+function deleteRequest(key){
+  if(!key) return;
+  if(!confirm("Delete this mail/request? This action cannot be undone.")) return;
+
+  db.ref("paymentRequests/"+key).remove()
+    .then(()=>{
+      alert("Request deleted.");
+    }).catch(err=>{
+      console.error(err);
+      alert("Could not delete request. Try again.");
+    });
+}
+</script>
+</body>
+</html>
